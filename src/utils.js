@@ -31,9 +31,11 @@ function merge(target, ...sources) {
   const source = sources.shift()
 
   if (isObject(target) && isObject(source)) {
-    for (const key in source) {
+    for (const key of Object.keys(source)) {
+      if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue
+
       if (Array.isArray(source[key])) {
-        if (!target[key]) target[key] = []
+        if (!Object.prototype.hasOwnProperty.call(target, key) || !target[key]) target[key] = []
         source[key].forEach((item, index) => {
           if (isPlainObject(item) && isPlainObject(target[key][index])) {
             target[key][index] = merge(target[key][index], item)
@@ -42,7 +44,7 @@ function merge(target, ...sources) {
           }
         })
       } else if (isPlainObject(source[key])) {
-        if (!target[key]) target[key] = {}
+        if (!Object.prototype.hasOwnProperty.call(target, key) || !target[key]) target[key] = {}
         merge(target[key], source[key])
       } else {
         target[key] = source[key]
