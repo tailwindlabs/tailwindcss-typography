@@ -253,10 +253,12 @@ Even when using a prefix for your utilities `not-prose` should not have a prefix
 
 ### Adding custom color themes
 
-To customize the color theme beyond simple CSS overrides, add a `@utility` directive to your CSS file:
+To customize the color theme beyond simple CSS overrides, add a `@utility` directive to your CSS file.
+
+Choose a unique name like `prose-brand`. The plugin includes link color modifiers like `prose-pink` for backward compatibility. If you reuse one of these names, the built-in styles can override your custom link colors.
 
 ```css
-@utility prose-pink {
+@utility prose-brand {
   --tw-prose-body: var(--color-pink-800);
   --tw-prose-headings: var(--color-pink-900);
   --tw-prose-lead: var(--color-pink-700);
@@ -290,6 +292,12 @@ To customize the color theme beyond simple CSS overrides, add a `@utility` direc
   --tw-prose-invert-th-borders: var(--color-pink-600);
   --tw-prose-invert-td-borders: var(--color-pink-700);
 }
+```
+
+Apply the new theme alongside `prose` and use `dark:prose-invert` to switch to the inverted colors in dark mode.
+
+```html
+<article class="prose prose-brand dark:prose-invert">{{ markdown }}</article>
 ```
 
 For Tailwind v3, update the `typography` section in the JavaScript config file and provide your colors under the `css` key:
